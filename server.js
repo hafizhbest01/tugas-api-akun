@@ -5,6 +5,7 @@ const express = require("express");
 const {
   // ketua
   // anggota
+  updateAkun,
 } = require("./controller/akunController");
 const { errorResponse } = require("./response/response");
 
@@ -16,6 +17,9 @@ app.use(express.json()); // agar body JSON bisa dibaca lewat req.body
 // ---------- ROUTES ----------
 // --- ketua: GET dan POST ---
 // --- anggota: PUT, DELETE, dan LOGIN ---
+
+// PUT: Mengubah akun berdasarkan ID
+app.put("/akun/:id", updateAkun);
 
 // Route tidak dikenal
 app.use((req, res) => errorResponse(res, 404, "Endpoint tidak ditemukan"));
