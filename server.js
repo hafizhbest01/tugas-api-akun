@@ -6,6 +6,7 @@ const {
   // ketua
   // anggota
   updateAkun,
+  deleteAkun,
 } = require("./controller/akunController");
 const { errorResponse } = require("./response/response");
 
@@ -20,6 +21,8 @@ app.use(express.json()); // agar body JSON bisa dibaca lewat req.body
 
 // PUT: Mengubah akun berdasarkan ID
 app.put("/akun/:id", updateAkun);
+// delete: menghapus akun berdasarkan ID
+app.delete("/akun/:id", deleteAkun);
 
 // Route tidak dikenal
 app.use((req, res) => errorResponse(res, 404, "Endpoint tidak ditemukan"));

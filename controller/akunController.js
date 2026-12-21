@@ -91,8 +91,29 @@ const updateAkun = (req, res) => {
   );
 };
 
+// DELETE: Menghapus akun berdasarkan ID
+const deleteAkun = (req, res) => {
+  // 1. Ambil ID dari URL
+  const { id } = req.params;
+
+  // 2. Cari akun berdasarkan ID
+  const index = cariIndexById(id);
+
+  // 3. Jika akun tidak ditemukan
+  if (index === -1) {
+    return errorResponse(res, 404, "Akun tidak ditemukan");
+  }
+
+  // 4. Hapus akun dari array
+  akun.splice(index, 1);
+
+  // 5. Kirim respons berhasil
+  return suksesResponse(res, 200, "Akun berhasil dihapus");
+};
+
 module.exports = {
   // ketua
   // anggota
   updateAkun,
+  deleteAkun,
 };
