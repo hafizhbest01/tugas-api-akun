@@ -111,9 +111,45 @@ const deleteAkun = (req, res) => {
   return suksesResponse(res, 200, "Akun berhasil dihapus");
 };
 
+// POST: Login akun
+const loginAkun = async (req, res) => {
+  try {
+    // 1. Ambil email dan password dari request
+    const { email, password } = req.body;
+
+    // 2. Validasi input kosong
+    if (!email || !password) {
+      return errorResponse(res, 400, "Email dan password wajib diisi");
+    }
+
+    // 3. Cari akun berdasarkan email
+    const user = akun.find((item) => item.email === email);
+
+    // 4. Jika email tidak ditemukan
+    if (!user) {
+      return errorResponse(res, 401, "Email atau password salah");
+    }
+
+    // 5. Cocokkan password dengan hash menggunakan bcrypt
+    const passwordCocok = await bcrypt.compare(password, user.password);
+
+    // 6. Jika password salah
+    if (!passwordCocok) {
+      return errorResponse(res, 401, "Email atau password salah");
+    }
+
+    // 7. Jika login berhasil
+    return suksesResponse(res, 200, "Login berhasil", tanpaPassword(user));
+  } catch (error) {
+    // 8. Tangani jika terjadi kesalahan
+    return errorResponse(res, 500, "Terjadi kesalahan pada server");
+  }
+};
+
 module.exports = {
   // ketua
   // anggota
   updateAkun,
   deleteAkun,
+  loginAkun,
 };
