@@ -4,6 +4,9 @@
 const express = require("express");
 const {
   // ketua
+  getUsers,
+  getUserById,
+  createUser,
   // anggota
 } = require("./controller/akunController");
 const { errorResponse } = require("./response/response");
@@ -15,6 +18,9 @@ app.use(express.json()); // agar body JSON bisa dibaca lewat req.body
 
 // ---------- ROUTES ----------
 // --- ketua: GET dan POST ---
+app.get("/akun", getUsers); //          READ   (semua)
+app.get("/akun/:id", getUserById); //   READ   (satu)
+app.post("/akun", createUser); //       CREATE
 // --- anggota: PUT, DELETE, dan LOGIN ---
 
 // Route tidak dikenal
