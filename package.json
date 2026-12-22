@@ -6,7 +6,12 @@
   "scripts": {
     "start": "node server.js"
   },
-  "keywords": ["express", "api", "bcrypt", "akun"],
+  "keywords": [
+    "express",
+    "api",
+    "bcrypt",
+    "akun"
+  ],
   "author": "",
   "license": "ISC",
   "dependencies": {

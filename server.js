@@ -8,6 +8,9 @@ const {
   getUserById,
   createUser,
   // anggota
+  updateAkun,
+  deleteAkun,
+  loginAkun,
 } = require("./controller/akunController");
 const { errorResponse } = require("./response/response");
 
@@ -22,6 +25,13 @@ app.get("/akun", getUsers); //          READ   (semua)
 app.get("/akun/:id", getUserById); //   READ   (satu)
 app.post("/akun", createUser); //       CREATE
 // --- anggota: PUT, DELETE, dan LOGIN ---
+
+// PUT: Mengubah akun berdasarkan ID
+app.put("/akun/:id", updateAkun);
+// delete: menghapus akun berdasarkan ID
+app.delete("/akun/:id", deleteAkun);
+// post login akun
+app.post("/login", loginAkun);
 
 // Route tidak dikenal
 app.use((req, res) => errorResponse(res, 404, "Endpoint tidak ditemukan"));
