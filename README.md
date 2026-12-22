@@ -28,7 +28,7 @@ npm start          # http://localhost:3000
 | GET    | /akun        | Ambil semua akun                        |
 | GET    | /akun/:id    | Ambil satu akun                         |
 | POST   | /akun        | Buat akun baru (password di-hash)       |
-| PUT    | /akun/:id    | Ubah akun (password baru di-hash lagi)  |
+| PUT    | /akun/:id    | Ubah nama, email, atau role akun  |
 | DELETE | /akun/:id    | Hapus akun                              |
 | POST   | /login       | Cek email & password (`bcrypt.compare`) |
 
@@ -46,7 +46,7 @@ Akun contoh bawaan: `admin@mail.com` / `admin123` dan `budi@mail.com` / `budi123
 
 ## Pembagian kerja
 
-| Anggota | Branch            | Tugas                                  |
-|---------|-------------------|----------------------------------------|
-| Ketua   | `fitur-get-post`  | GET, GET by id, POST (hash bcrypt)     |
-| Anggota | `fitur-put-delete`| PUT (hash ulang), DELETE, POST /login  |
+| Anggota | Branch | Tugas |
+|---------|--------|-------|
+| Hafizh (ketua) | `hafizh-branch-baru` | GET, GET by id, POST (hash bcrypt) |
+| Zaki (anggota) | `zakiyy` | PUT, DELETE, POST /login (bcrypt.compare) |
